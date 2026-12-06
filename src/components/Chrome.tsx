@@ -73,35 +73,35 @@ export async function Footer({
     { href: "#services", label: nav.services },
     { href: "#workshop", label: nav.workshop },
     { href: "#gallery", label: nav.gallery },
-    { href: "#reviews", label: nav.reviews },
+    ...(site.showReviews ? [{ href: "#reviews", label: nav.reviews }] : []),
     { href: "#contact", label: nav.contact },
   ];
+  const socials = [
+    { href: site.socials.facebook, label: "Facebook", Icon: Facebook },
+    { href: site.socials.instagram, label: "Instagram", Icon: Instagram },
+  ].filter((s) => s.href);
   return (
     <footer className="mt-24 bg-night text-white/70 sm:mt-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo lang={lang} tone="light" />
           <p className="mt-5 max-w-xs leading-relaxed">{t.tagline}</p>
-          <div className="mt-6 flex gap-2">
-            <a
-              href={site.socials.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white hover:text-white"
-            >
-              <Facebook className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href={site.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white hover:text-white"
-            >
-              <Instagram className="size-4" aria-hidden="true" />
-            </a>
-          </div>
+          {socials.length > 0 && (
+            <div className="mt-6 flex gap-2">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white hover:text-white"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
         <nav aria-label={t.explore} className="lg:col-span-2">
           <h2 className="font-medium text-white">{t.explore}</h2>
@@ -132,11 +132,13 @@ export async function Footer({
                 {site.phoneDisplay}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${site.email}`} className="font-latin hover:text-white">
-                {site.email}
-              </a>
-            </li>
+            {site.email && (
+              <li>
+                <a href={`mailto:${site.email}`} className="font-latin hover:text-white">
+                  {site.email}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

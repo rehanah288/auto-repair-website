@@ -10,7 +10,7 @@ import { Contact, CtaBanner, Faq } from "@/components/sections/Info";
 import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { Workshop } from "@/components/sections/Workshop";
-import { isLocale, whatsappLink } from "@/config/site";
+import { isLocale, site, whatsappLink } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Workshop t={t.workshop} promise={t.promise} />
         <Collision t={t.collision} brands={t.brands} />
         <Gallery t={t.gallery} />
-        <Reviews t={t.reviews} />
+        {site.showReviews && <Reviews t={t.reviews} />}
         <Booking t={t.booking} services={t.services.items} phoneLabel={t.contact.phone} />
         <Faq t={t.faq} />
         <Contact lang={lang} t={t.contact} />

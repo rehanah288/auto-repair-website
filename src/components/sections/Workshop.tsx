@@ -1,17 +1,13 @@
 import Image from "next/image";
-import { BadgeCheck, CalendarDays, FileText, ShieldCheck, Star, Timer, Users } from "lucide-react";
+import { BadgeCheck, CalendarDays, Clock, FileText, ShieldCheck, Timer, Wrench } from "lucide-react";
 import { images } from "@/config/images";
-import { site } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/en";
 import { Reveal } from "../Reveal";
 import { Eyebrow, SampleTag, SectionTitle } from "../ui";
 
 export function Workshop({ t, promise }: { t: Dictionary["workshop"]; promise: Dictionary["promise"] }) {
-  const stats = [
-    { icon: CalendarDays, value: site.stats.years, label: t.yearsLabel },
-    { icon: Users, value: site.stats.cars, label: t.carsLabel },
-    { icon: Star, value: site.stats.rating, label: t.ratingLabel },
-  ];
+  const statIcons = [CalendarDays, Wrench, Clock];
+  const stats = t.stats.map((s, i) => ({ ...s, icon: statIcons[i] ?? Wrench }));
   const promiseIcons = [FileText, BadgeCheck, ShieldCheck, Timer];
 
   return (
@@ -32,7 +28,7 @@ export function Workshop({ t, promise }: { t: Dictionary["workshop"]; promise: D
                   <dt className="order-2 text-sm leading-snug text-ink-2">{label}</dt>
                   <dd className="order-1 flex items-center gap-2">
                     <Icon className="size-5 shrink-0 text-accent" strokeWidth={1.6} aria-hidden="true" />
-                    <span dir="ltr" data-count={value} className="font-latin tabular-nums text-3xl font-normal tracking-tight sm:text-[2.1rem]">
+                    <span dir="ltr" data-count={/^\d+$/.test(value) ? value : undefined} className="font-latin tabular-nums text-3xl font-normal tracking-tight sm:text-[2.1rem]">
                       {value}
                     </span>
                   </dd>

@@ -50,9 +50,11 @@ const en = {
     title: "A Modern & Professional Facility",
     body: "Hydraulic lifts, computerised diagnostic scanners and a clean, organised workspace. Our skilled team uses proper tools and procedures, so every job is done right the first time.",
     imageAlt: "Bright, spacious repair workshop with cars on hydraulic lifts",
-    yearsLabel: "Years of Experience",
-    carsLabel: "Cars Serviced",
-    ratingLabel: "Google Rating",
+    stats: [
+      { value: "7", label: "Days a week" },
+      { value: "8", label: "Services under one roof" },
+      { value: "9–5", label: "Open every day" },
+    ],
     sample: "Sample",
   },
   promise: {
@@ -84,8 +86,8 @@ const en = {
     title: "We Service the Cars on Peshawar's Roads",
   },
   gallery: {
-    eyebrow: "Inside the Workshop",
-    title: "Our Work Place",
+    eyebrow: "Gallery",
+    title: "The Kind of Work We Do",
     alts: {
       bays: "Several cars being repaired side by side in the workshop",
       lift: "Blue hatchback raised on a lift with its bonnet open",

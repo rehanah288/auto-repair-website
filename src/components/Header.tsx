@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Languages, Menu, X } from "lucide-react";
-import type { Locale } from "@/config/site";
+import { site, type Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/en";
 import { Logo, WhatsAppIcon } from "./ui";
 
@@ -22,7 +22,7 @@ export function Header({ lang, nav, bookHref }: Props) {
     { href: "#services", label: nav.services },
     { href: "#workshop", label: nav.workshop },
     { href: "#gallery", label: nav.gallery },
-    { href: "#reviews", label: nav.reviews },
+    ...(site.showReviews ? [{ href: "#reviews", label: nav.reviews }] : []),
     { href: "#contact", label: nav.contact },
   ];
 
