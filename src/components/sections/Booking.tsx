@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { Phone } from "lucide-react";
+import Link from "next/link";
+import { CalendarClock, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/en";
 import { Eyebrow, SectionTitle, WhatsAppIcon } from "../ui";
@@ -13,10 +14,13 @@ export function Booking({
   t,
   services,
   phoneLabel,
+  online,
 }: {
   t: Dictionary["booking"];
   services: Dictionary["services"]["items"];
   phoneLabel: string;
+  /** Shown when online booking is switched on. */
+  online?: { href: string; title: string; body: string; cta: string };
 }) {
   const [errors, setErrors] = useState<Errors>({});
   const formRef = useRef<HTMLFormElement>(null);
@@ -76,6 +80,21 @@ export function Booking({
             {t.title}
           </SectionTitle>
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-ink-2">{t.intro}</p>
+          {online && (
+            <div className="mt-8 rounded-2xl border border-accent/30 bg-accent-soft p-5">
+              <p className="flex items-center gap-2 font-medium text-ink">
+                <CalendarClock className="size-5 text-accent" aria-hidden="true" />
+                {online.title}
+              </p>
+              <p className="mt-1.5 text-ink-2">{online.body}</p>
+              <Link
+                href={online.href}
+                className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-5 font-medium text-white transition-colors hover:bg-accent"
+              >
+                {online.cta}
+              </Link>
+            </div>
+          )}
           <ol className="mt-10 space-y-5">
             {t.steps.map((step, i) => (
               <li key={step} className="flex items-center gap-4">

@@ -10,6 +10,7 @@ import { Contact, CtaBanner, Faq } from "@/components/sections/Info";
 import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { Workshop } from "@/components/sections/Workshop";
+import { onlineBookingEnabled } from "@/config/supabase";
 import { isLocale, site, whatsappLink } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 
@@ -38,10 +39,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Collision t={t.collision} brands={t.brands} />
         <Gallery t={t.gallery} />
         {site.showReviews && <Reviews t={t.reviews} />}
-        <Booking t={t.booking} services={t.services.items} phoneLabel={t.contact.phone} />
+        <Booking
+          t={t.booking}
+          services={t.services.items}
+          phoneLabel={t.contact.phone}
+          online={
+            onlineBookingEnabled
+              ? { href: `/${lang}/book`, title: t.online.title, body: t.online.intro, cta: t.nav.bookOnline }
+              : undefined
+          }
+        />
         <Faq t={t.faq} />
         <Contact lang={lang} t={t.contact} />
-        <CtaBanner t={t.cta} bookHref="#book" />
+        <CtaBanner t={t.cta} bookHref={onlineBookingEnabled ? `/${lang}/book` : "#book"} />
       </main>
 
       <Footer lang={lang} t={t.footer} nav={t.nav} services={t.services.items} />

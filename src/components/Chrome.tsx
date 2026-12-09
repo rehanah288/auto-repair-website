@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { site, type Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/en";
@@ -70,11 +71,11 @@ export async function Footer({
   services: Dictionary["services"]["items"];
 }) {
   const links = [
-    { href: "#services", label: nav.services },
-    { href: "#workshop", label: nav.workshop },
-    { href: "#gallery", label: nav.gallery },
-    ...(site.showReviews ? [{ href: "#reviews", label: nav.reviews }] : []),
-    { href: "#contact", label: nav.contact },
+    { href: `/${lang}#services`, label: nav.services },
+    { href: `/${lang}#workshop`, label: nav.workshop },
+    { href: `/${lang}#gallery`, label: nav.gallery },
+    ...(site.showReviews ? [{ href: `/${lang}#reviews`, label: nav.reviews }] : []),
+    { href: `/${lang}#contact`, label: nav.contact },
   ];
   const socials = [
     { href: site.socials.facebook, label: "Facebook", Icon: Facebook },
@@ -147,6 +148,14 @@ export async function Footer({
           <p>
             © <span className="font-latin">{await getYear()}</span> {site.name[lang]}. {t.rights}
           </p>
+          <nav aria-label={`${t.privacy} / ${t.terms}`} className="flex gap-5">
+            <Link href={`/${lang}/privacy`} className="inline-flex min-h-9 items-center hover:text-white">
+              {t.privacy}
+            </Link>
+            <Link href={`/${lang}/terms`} className="inline-flex min-h-9 items-center hover:text-white">
+              {t.terms}
+            </Link>
+          </nav>
           {site.isPlaceholder && <p className="text-white/50">{t.photos}</p>}
         </div>
       </div>

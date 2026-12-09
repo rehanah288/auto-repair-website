@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Languages, Menu, X } from "lucide-react";
+import { ArrowRight, Languages, Menu, UserRound, X } from "lucide-react";
+import { onlineBookingEnabled } from "@/config/supabase";
 import { site, type Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/en";
 import { Logo, WhatsAppIcon } from "./ui";
@@ -11,19 +13,24 @@ type Props = {
   lang: Locale;
   nav: Dictionary["nav"];
   bookHref: string;
+  /** On the home page section links are plain #anchors; elsewhere they point back to it. */
+  home?: boolean;
 };
 
-export function Header({ lang, nav, bookHref }: Props) {
+export function Header({ lang, nav, bookHref, home = true }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const otherLang = lang === "en" ? "ur" : "en";
+  const pathname = usePathname();
+  const otherHref = pathname?.replace(/^\/(en|ur)(?=\/|$)/, `/${otherLang}`) || `/${otherLang}`;
+  const base = home ? "" : `/${lang}`;
 
   const links = [
-    { href: "#services", label: nav.services },
-    { href: "#workshop", label: nav.workshop },
-    { href: "#gallery", label: nav.gallery },
-    ...(site.showReviews ? [{ href: "#reviews", label: nav.reviews }] : []),
-    { href: "#contact", label: nav.contact },
+    { href: `${base}#services`, label: nav.services },
+    { href: `${base}#workshop`, label: nav.workshop },
+    { href: `${base}#gallery`, label: nav.gallery },
+    ...(site.showReviews ? [{ href: `${base}#reviews`, label: nav.reviews }] : []),
+    { href: `${base}#contact`, label: nav.contact },
   ];
 
   useEffect(() => {
@@ -68,7 +75,7 @@ export function Header({ lang, nav, bookHref }: Props) {
 
         <div className="hidden items-center gap-2 lg:flex">
           <Link
-            href={`/${otherLang}`}
+            href={otherHref}
             hrefLang={otherLang}
             lang={otherLang}
             aria-label={nav.langAria}
@@ -77,15 +84,35 @@ export function Header({ lang, nav, bookHref }: Props) {
             <Languages className="size-4" aria-hidden="true" />
             <span className={otherLang === "ur" ? "font-urdu" : "font-latin"}>{nav.langLabel}</span>
           </Link>
-          <a
-            href={bookHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-accent"
-          >
-            {nav.book}
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
-          </a>
+          {onlineBookingEnabled && (
+            <Link
+              href={`/${lang}/account`}
+              aria-label={nav.account}
+              title={nav.account}
+              className="inline-flex size-11 items-center justify-center rounded-full text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
+            >
+              <UserRound className="size-5" aria-hidden="true" />
+            </Link>
+          )}
+          {onlineBookingEnabled ? (
+            <Link
+              href={`/${lang}/book`}
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-accent"
+            >
+              {nav.bookOnline}
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+            </Link>
+          ) : (
+            <a
+              href={bookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-accent"
+            >
+              {nav.book}
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         <button
@@ -115,7 +142,26 @@ export function Header({ lang, nav, bookHref }: Props) {
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex flex-wrap gap-3">
+          {onlineBookingEnabled && (
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <Link
+                href={`/${lang}/book`}
+                onClick={() => setOpen(false)}
+                className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-5 font-medium text-white"
+              >
+                {nav.bookOnline}
+              </Link>
+              <Link
+                href={`/${lang}/account`}
+                onClick={() => setOpen(false)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line px-5 text-ink"
+              >
+                <UserRound className="size-4" aria-hidden="true" />
+                {nav.account}
+              </Link>
+            </div>
+          )}
+          <div className="mt-3 flex flex-wrap gap-3">
             <a
               href={bookHref}
               target="_blank"
@@ -126,7 +172,7 @@ export function Header({ lang, nav, bookHref }: Props) {
               {nav.book}
             </a>
             <Link
-              href={`/${otherLang}`}
+              href={otherHref}
               hrefLang={otherLang}
               lang={otherLang}
               aria-label={nav.langAria}
