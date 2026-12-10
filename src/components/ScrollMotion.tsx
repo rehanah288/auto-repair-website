@@ -22,13 +22,13 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
  *   data-marquee    brand strip that loops and speeds up with scroll
  *   data-clip       box that opens from an inset clip
  *
- * Everything runs only when the visitor has not asked for reduced motion.
+ * Runs for every visitor, including those whose device asks for reduced motion (owner's choice).
  */
 export function ScrollMotion({ rtl }: { rtl: boolean }) {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       // Smooth scrolling, kept in sync with ScrollTrigger.
       const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -88 } });
       lenis.on("scroll", ScrollTrigger.update);

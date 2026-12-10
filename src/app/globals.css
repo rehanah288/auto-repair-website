@@ -79,7 +79,7 @@ html[lang="ur"] .section-title {
   border-radius: 6px;
 }
 
-/* Entrance reveal, applied by <Reveal>. Content stays visible without JS and under reduced motion. */
+/* Entrance reveal, applied by <Reveal>. Content stays visible without JS. */
 .reveal {
   opacity: 1;
   transform: none;
@@ -94,30 +94,12 @@ html[lang="ur"] .section-title {
     transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js .reveal,
-  .js .reveal:not(.is-visible) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* ── Scroll motion (see ScrollMotion.tsx) ─────────────────────── */
 html.lenis {
   scroll-behavior: auto;
 }
 
-/* Brand strip: wraps normally; becomes a looping marquee when motion is allowed. */
+/* Brand strip: wraps without JS; becomes a looping marquee once JS runs. */
 .marquee-track {
   display: flex;
   flex-wrap: wrap;
@@ -126,27 +108,26 @@ html.lenis {
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Hero intro starts hidden only when JS can animate it in;
-     the fallback animation reveals it anyway if scripts fail. */
-  .js [data-hero-in] {
-    opacity: 0;
-    transform: translateY(28px);
-    animation: hero-in-fallback 0.6s ease-out 2.5s forwards;
-  }
-
-  .js .marquee-mask {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  }
-  .js .marquee-track {
-    flex-wrap: nowrap;
-    width: max-content;
-  }
-  .js .marquee-track > .marquee-dup {
-    display: flex;
-  }
+/* Hero intro starts hidden only when JS can animate it in;
+   the fallback animation reveals it anyway if scripts fail. */
+.js [data-hero-in] {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: hero-in-fallback 0.6s ease-out 2.5s forwards;
 }
+
+.js .marquee-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.js .marquee-track {
+  flex-wrap: nowrap;
+  width: max-content;
+}
+.js .marquee-track > .marquee-dup {
+  display: flex;
+}
+
 
 @keyframes hero-in-fallback {
   to {

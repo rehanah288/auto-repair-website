@@ -94,7 +94,7 @@ export function Collision({ t, brands }: { t: Dictionary["collision"]; brands: D
                 <Eyebrow tone="light">{brands.eyebrow}</Eyebrow>
                 <h2 className="mt-2 text-xl font-light leading-snug text-white">{brands.title}</h2>
               </div>
-              {/* Wraps as plain chips; loops as a marquee when motion is allowed (see globals.css). */}
+              {/* Wraps as plain chips; loops as a marquee once JS runs (see globals.css). */}
               <div className="marquee-mask min-w-0 flex-1">
                 <div data-marquee className="marquee-track">
                   <BrandList label={brands.eyebrow} />

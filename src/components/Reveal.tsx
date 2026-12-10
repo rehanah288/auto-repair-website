@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Fades content up once when it scrolls into view. Respects prefers-reduced-motion via CSS. */
+/** Fades content up once when it scrolls into view. */
 export function Reveal({
   children,
   className = "",
